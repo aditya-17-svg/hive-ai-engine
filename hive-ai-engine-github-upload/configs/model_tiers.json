@@ -1,0 +1,197 @@
+{
+  "version": "1.0",
+  "tiers": [
+    {
+      "id": "cpu",
+      "name": "Tier 1 — CPU Only (8-16 GB RAM)",
+      "hardware_requirement": "Standard laptop/desktop CPU, 8-16 GB system RAM, no dedicated GPU required",
+      "min_vram_gb": 0.0,
+      "max_vram_gb": 5.4,
+      "performance_summary": "Fastest setup, works anywhere. Best for concise summaries, entity lookups, and grounded Q&A; smaller models may need simpler prompts.",
+      "retrieval": {
+        "top_k": 4,
+        "max_context_chars": 2800,
+        "recommended_embedder": "hashing"
+      },
+      "training": {
+        "method": "cpu_lora",
+        "load_in_4bit": false,
+        "bf16": false,
+        "fp16": false,
+        "lora_r": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0.05,
+        "max_seq_length": 512,
+        "batch_size": 1,
+        "grad_accum_steps": 8,
+        "learning_rate": 0.0002,
+        "num_epochs": 1,
+        "gradient_checkpointing": false
+      },
+      "default_model": "qwen2.5-0.5b",
+      "models": [
+        {
+          "id": "smollm2-360m",
+          "display_name": "SmolLM2 360M Instruct",
+          "hf_repo": "HuggingFaceTB/SmolLM2-360M-Instruct",
+          "ollama_tag": "smollm2:360m",
+          "params_b": 0.36,
+          "est_vram_gb": 1.0,
+          "quality_rating": 2,
+          "speed_rating": 5,
+          "notes": "Ultra-lightweight model for quick testing and low-RAM CPUs."
+        },
+        {
+          "id": "qwen2.5-0.5b",
+          "display_name": "Qwen 2.5 0.5B Instruct",
+          "hf_repo": "Qwen/Qwen2.5-0.5B-Instruct",
+          "ollama_tag": "qwen2.5:0.5b",
+          "params_b": 0.5,
+          "est_vram_gb": 1.2,
+          "quality_rating": 3,
+          "speed_rating": 5,
+          "notes": "Best balance of speed and instruction following on CPU."
+        },
+        {
+          "id": "qwen2.5-1.5b",
+          "display_name": "Qwen 2.5 1.5B Instruct",
+          "hf_repo": "Qwen/Qwen2.5-1.5B-Instruct",
+          "ollama_tag": "qwen2.5:1.5b",
+          "params_b": 1.5,
+          "est_vram_gb": 2.5,
+          "quality_rating": 4,
+          "speed_rating": 3,
+          "notes": "Stronger reasoning and citations on 16 GB RAM CPUs (slower generation)."
+        }
+      ]
+    },
+    {
+      "id": "gpu-mid",
+      "name": "Tier 2 — Mid-Range NVIDIA GPU (6-12 GB VRAM)",
+      "hardware_requirement": "NVIDIA GPU with 6-12 GB VRAM (e.g., RTX 3060, RTX 4060, RTX 4070)",
+      "min_vram_gb": 5.5,
+      "max_vram_gb": 14.9,
+      "performance_summary": "Strong local reasoning, reliable inline citations, and practical 4-bit QLoRA fine-tuning in minutes on consumer GPUs.",
+      "retrieval": {
+        "top_k": 6,
+        "max_context_chars": 5500,
+        "recommended_embedder": "sentence-transformers"
+      },
+      "training": {
+        "method": "qlora_4bit",
+        "load_in_4bit": true,
+        "bf16": false,
+        "fp16": true,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "max_seq_length": 1024,
+        "batch_size": 2,
+        "grad_accum_steps": 4,
+        "learning_rate": 0.0002,
+        "num_epochs": 2,
+        "gradient_checkpointing": true
+      },
+      "default_model": "qwen2.5-3b",
+      "models": [
+        {
+          "id": "qwen2.5-3b",
+          "display_name": "Qwen 2.5 3B Instruct",
+          "hf_repo": "Qwen/Qwen2.5-3B-Instruct",
+          "ollama_tag": "qwen2.5:3b",
+          "params_b": 3.0,
+          "est_vram_gb": 4.2,
+          "quality_rating": 4,
+          "speed_rating": 4,
+          "notes": "Recommended default for 6-12 GB GPUs; strong multi-source synthesis."
+        },
+        {
+          "id": "llama3.2-3b",
+          "display_name": "Llama 3.2 3B Instruct",
+          "hf_repo": "meta-llama/Llama-3.2-3B-Instruct",
+          "ollama_tag": "llama3.2:3b",
+          "params_b": 3.0,
+          "est_vram_gb": 4.2,
+          "quality_rating": 4,
+          "speed_rating": 4,
+          "notes": "Fluent English summarization; HuggingFace download requires Meta license acceptance."
+        },
+        {
+          "id": "phi3.5-mini",
+          "display_name": "Phi 3.5 Mini Instruct",
+          "hf_repo": "microsoft/Phi-3.5-mini-instruct",
+          "ollama_tag": "phi3.5",
+          "params_b": 3.8,
+          "est_vram_gb": 5.0,
+          "quality_rating": 4,
+          "speed_rating": 3,
+          "notes": "High analytical density for technical and coding topics."
+        }
+      ]
+    },
+    {
+      "id": "gpu-high",
+      "name": "Tier 3 — High-End GPU (16+ GB VRAM / Colab / Cloud)",
+      "hardware_requirement": "NVIDIA GPU with 16+ GB VRAM (e.g., RTX 4080/4090, Colab T4/L4/A100, RunPod)",
+      "min_vram_gb": 15.0,
+      "max_vram_gb": 999.0,
+      "performance_summary": "Best accuracy, multi-hop synthesis across Wikipedia + YouTube + Web, long context windows, and full QLoRA/bf16 LoRA training.",
+      "retrieval": {
+        "top_k": 10,
+        "max_context_chars": 11000,
+        "recommended_embedder": "sentence-transformers"
+      },
+      "training": {
+        "method": "qlora_or_bf16_lora",
+        "load_in_4bit": true,
+        "bf16": true,
+        "fp16": false,
+        "lora_r": 32,
+        "lora_alpha": 64,
+        "lora_dropout": 0.05,
+        "max_seq_length": 2048,
+        "batch_size": 4,
+        "grad_accum_steps": 4,
+        "learning_rate": 0.00015,
+        "num_epochs": 3,
+        "gradient_checkpointing": true
+      },
+      "default_model": "qwen2.5-7b",
+      "models": [
+        {
+          "id": "qwen2.5-7b",
+          "display_name": "Qwen 2.5 7B Instruct",
+          "hf_repo": "Qwen/Qwen2.5-7B-Instruct",
+          "ollama_tag": "qwen2.5:7b",
+          "params_b": 7.0,
+          "est_vram_gb": 7.5,
+          "quality_rating": 5,
+          "speed_rating": 4,
+          "notes": "Recommended default for 16+ GB VRAM; excellent citation fidelity and reasoning."
+        },
+        {
+          "id": "llama3.1-8b",
+          "display_name": "Llama 3.1 8B Instruct",
+          "hf_repo": "meta-llama/Llama-3.1-8B-Instruct",
+          "ollama_tag": "llama3.1:8b",
+          "params_b": 8.0,
+          "est_vram_gb": 8.5,
+          "quality_rating": 5,
+          "speed_rating": 3,
+          "notes": "Strong general-purpose 8B model; HuggingFace repo requires Meta license acceptance."
+        },
+        {
+          "id": "qwen2.5-14b",
+          "display_name": "Qwen 2.5 14B Instruct",
+          "hf_repo": "Qwen/Qwen2.5-14B-Instruct",
+          "ollama_tag": "qwen2.5:14b",
+          "params_b": 14.0,
+          "est_vram_gb": 13.5,
+          "quality_rating": 5,
+          "speed_rating": 2,
+          "notes": "Maximum local accuracy for 24 GB GPUs (RTX 3090/4090, A100)."
+        }
+      ]
+    }
+  ]
+}

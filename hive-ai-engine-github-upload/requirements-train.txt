@@ -1,0 +1,13 @@
+# Optional dependencies for local LoRA / QLoRA fine-tuning and HuggingFace inference.
+# Recommended: Python 3.11 or 3.12 when using bitsandbytes + CUDA on Windows or Linux/Colab.
+# For CUDA PyTorch wheels on Windows/Linux, install torch first from https://pytorch.org/get-started/locally/
+# e.g.: pip install torch --index-url https://download.pytorch.org/whl/cu124
+
+torch>=2.3.0
+transformers>=4.44.0
+peft>=0.12.0
+trl>=0.10.0
+datasets>=2.20.0
+accelerate>=0.33.0
+bitsandbytes>=0.43.0
+sentence-transformers>=3.0.0
